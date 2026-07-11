@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهروب من عالم التعجب والتفضيل</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        fantasy: {
+                            pink: '#FBCFE8',
+                            blue: '#93C5FD',
+                            cream: '#FEF3C7',
+                            brown: '#78350F',
+                            gold: '#F59E0B',
+                            purple: '#DDD6FE',
+                            darkbg: '#111827',
+                            darkpanel: '#1F2937'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        kufi: ['Reem Kufi', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+        
+        .title-font {
+            font-family: 'Reem Kufi', serif;
+        }
+
+        /* Ambient floating animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-light {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .animate-pulse-light {
+            animation: pulse-light 3s ease-in-out infinite;
+        }
+
+        /* Sparkle particles */
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle-anim 1.5s ease-out infinite;
+        }
+        @keyframes sparkle-anim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Drag and Drop Styling */
+        .draggable {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .draggable:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+        .drop-zone {
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .drop-zone.drag-over {
+            background-color: rgba(245, 158, 11, 0.2);
+            border-color: #F59E0B;
+        }
+
+        /* Wave background for Waterfall Room */
+        .wave-bg {
+            background: linear-gradient(180deg, #93C5FD 0%, #3B82F6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .wave-bg::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.2' d='M0,224L48,208C96,192,192,160,288,160C384,160,480,192,576,213.3C672,235,768,245,864,224C960,203,1056,149,1152,138.7C1248,128,1344,160,1392,176L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+            background-size: cover;
+            animation: waveFlow 10s linear infinite;
+        }
+        @keyframes waveFlow {
+            0% { background-position-x: 0px; }
+            100% { background-position-x: 1440px; }
+        }
+
+        /* Custom Confetti Style */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            animation: fall 3s linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-slate-800 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-all duration-300">
+
+    <!-- Top Utility Bar (Persistent across screens) -->
+    <header class="w-full px-4 py-3 flex justify-between items-center bg-white/60 dark:bg-gray-800/60 backdrop-blur-md border-b border-amber-100 dark:border-gray-700 z-50">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl animate-float">🗝️</span>
+            <h1 class="text-lg md:text-xl font-bold title-font text-amber-800 dark:text-amber-400">الهروب من عالم التعجب والتفضيل</h1>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <!-- Audio Toggle Button -->
+            <button id="audio-toggle" onclick="toggleAudio()" class="p-2 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-transform active:scale-95" title="تشغيل/كتم الصوت">
+                <span id="audio-icon" class="text-xl">🔊</span>
+            </button>
+            
+            <!-- Dark Mode Toggle -->
+            <button id="theme-toggle" onclick="toggleDarkMode()" class="p-2 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-transform active:scale-95" title="الوضع الليلي">
+                <span id="theme-icon" class="text-xl">🌙</span>
+            </button>
+
+            <!-- Reset Button -->
+            <button onclick="confirmReset()" class="px-3 py-1 text-sm bg-red-100 hover:bg-red-200 text-red-700 dark:bg-red-900/30 dark:text-red-300 rounded-lg transition" title="إعادة تشغيل اللعبة بأكملها">
+                إعادة ضبط
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="flex-grow flex flex-col justify-center items-center relative p-4 max-w-6xl w-full mx-auto">
+        
+        <!-- Welcome Screen -->
+        <section id="screen-welcome" class="game-screen w-full max-w-3xl bg-white/95 dark:bg-gray-800/95 shadow-2xl rounded-3xl p-6 md:p-10 border border-amber-200/50 dark:border-gray-700 text-center relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-pink-200 dark:bg-purple-900/40 rounded-full blur-3xl opacity-50 animate-pulse-light"></div>
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-blue-200 dark:bg-blue-900/40 rounded-full blur-3xl opacity-50 animate-pulse-light"></div>
+
+            <div class="mb-6">
+                <span class="text-6xl md:text-8xl inline-block animate-float">🔮</span>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-extrabold title-font text-amber-800 dark:text-amber-400 mb-4 drop-shadow-sm">الهروب من عالم التعجب والتفضيل</h2>
+            <p class="text-base md:text-lg text-slate-600 dark:text-gray-300 mb-8 max-w-xl mx-auto leading-relaxed">
+                مرحباً بك في مغامرة نحوية ساحرة ومثيرة لطلاب الجامعات! اختبر معلوماتك في أسلوبي التعجب والتفضيل واجمع المفاتيح السحرية الثلاثة للفرار من البوابات الذهبية الساحرة والعودة بسلام إلى العالم الحقيقي.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="startGame()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-amber-500/30 transition duration-300 transform hover:-translate-y-1 active:translate-y-0">
+                    ابدأ اللعبة 🗝️
+                </button>
+                <button onclick="showScreen('screen-instructions')" class="w-full sm:w-auto px-8 py-4 bg-amber-100 hover:bg-amber-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-amber-900 dark:text-amber-200 font-bold text-lg rounded-xl transition duration-300 transform hover:-translate-y-1 active:translate-y-0">
+                    تعليمات اللعبة 📜
+                </button>
+            </div>
+        </section>
+
+        <!-- Instructions Screen -->
+        <section id="screen-instructions" class="game-screen hidden w-full max-w-3xl bg-white/95 dark:bg-gray-800/95 shadow-2xl rounded-3xl p-6 md:p-10 border border-amber-200/50 dark:border-gray-700">
+            <h2 class="text-2xl md:text-3xl font-bold title-font text-amber-800 dark:text-amber-400 mb-6 border-b pb-3 flex items-center gap-2">
+                <span>📜</span> تعليمات وقواعد اللعبة
+            </h2>
+            <div class="space-y-4 text-slate-600 dark:text-gray-300 text-base md:text-lg leading-relaxed">
+                <p>عزيزي الطالب، لتتمكن من حل لغز البوابات والهروب من الأبعاد السحرية، اتبع القواعد التالية:</p>
+                <ul class="list-disc list-inside space-y-2 pr-4">
+                    <li>تتكون اللعبة من <strong class="text-amber-600 dark:text-amber-400">3 غرف سحرية</strong> مختلفة الصعوبة والموضوعات.</li>
+                    <li>لكل غرفة <strong class="text-amber-600 dark:text-amber-400">3 أسئلة نحوية متخصصة</strong> مبنية بالكامل على منهاج التعجب والتفضيل.</li>
+                    <li>يجب عليك الحصول على <strong class="text-green-600 dark:text-green-400">20 درجة أو أكثر</strong> في كل غرفة لتفتح البوابة السحرية وتتحصل على مفتاح الغرفة وتنتقل للغرفة التالية.</li>
+                    <li>إجابتك الصحيحة تمنحك <span class="text-green-600 font-bold">+10 نقاط</span>، بينما الإجابة الخاطئة تخصم منك <span class="text-red-500 font-bold">-5 نقاط</span>.</li>
+                    <li>لديك <strong class="text-rose-500">3 محاولات (قلوب)</strong> و<strong class="text-blue-500">3 تلميحات ذكية</strong> تساعدك في الحل دون كشف الإجابة بالكامل.</li>
+                    <li>فقدان جميع القلوب يتطلب منك إعادة الغرفة الحالية لترميم طاقتك.</li>
+                </ul>
+            </div>
+            <div class="mt-8 flex justify-end">
+                <button onclick="showScreen('screen-welcome')" class="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow transition duration-200 transform hover:-translate-y-0.5 active:translate-y-0">
+                    العودة للرئيسية
+                </button>
+            </div>
+        </section>
+
+        <!-- Story Intro Screen -->
+        <section id="screen-story" class="game-screen hidden w-full max-w-3xl bg-white/95 dark:bg-gray-800/95 shadow-2xl rounded-3xl p-6 md:p-10 border border-amber-200/50 dark:border-gray-700 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl">🌿</div>
+            <h2 class="text-2xl md:text-3xl font-bold title-font text-amber-800 dark:text-amber-400 mb-6 flex items-center gap-2">
+                <span>🚪</span> الباب الغامض والهروب الكبير
+            </h2>
+            <div class="space-y-4 text-slate-600 dark:text-gray-300 text-lg leading-relaxed">
+                <p>
+                    بينما كنت تتجول في أروقة المكتبة الجامعية القديمة، لفت انتباهك كتاب غريب يتوهج بنور ذهبي خافت موضوع في ركن بعيد...
+                </p>
+                <p class="italic border-r-4 border-amber-500 pr-4 bg-amber-50/50 dark:bg-gray-900/40 p-3 rounded-l-lg text-amber-900 dark:text-amber-300">
+                    "من فتح هذا الكتاب دون علم تام بأساليب التعجب والتفضيل، أُغلق عليه بُعد الطبيعة والقصور، ولا مخرج له إلا بفك شفراتها وجمع المفاتيح السحرية!"
+                </p>
+                <p>
+                    فجأة، انفتحت بوابة زمنية عملاقة سحبتك إلى حديقة خلابة ملونة بالزهور المعلقة والينابيع المتدفقة! البوابات مغلقة تماماً، والحل الوحيد للعودة لمحاضراتك هو حل التحديات النحوية لجمع <span class="text-amber-600 font-bold">المفاتيح الثلاثة</span>.
+                </p>
+            </div>
+            <div class="mt-8 flex justify-between items-center">
+                <span class="text-sm text-slate-400">استعد لمواجهة الغرفة الأولى...</span>
+                <button onclick="startRoom(1)" class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-xl shadow-md transition duration-200 transform hover:-translate-y-0.5">
+                    ولوج الحديقة السحرية الأولى 🌸
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Game Screen -->
+        <section id="screen-game" class="game-screen hidden w-full flex flex-col gap-6">
+            
+            <!-- HUD & Stats Dashboard -->
+            <div class="w-full bg-white/90 dark:bg-gray-800/90 shadow-lg rounded-2xl p-4 flex flex-wrap gap-4 items-center justify-between border border-amber-100 dark:border-gray-700">
+                <!-- Room & Key Info -->
+                <div class="flex items-center gap-3">
+                    <div class="p-2 rounded-xl bg-amber-100 dark:bg-gray-700 text-center">
+                        <span id="hud-room-name" class="block text-xs text-amber-800 dark:text-amber-400 font-bold">الغرفة الحالية</span>
+                        <span id="hud-room-display" class="text-sm font-extrabold text-amber-900 dark:text-amber-100">حديقة الزهور المعلقة</span>
+                    </div>
+                    <div class="flex gap-1 items-center" id="hud-keys">
+                        <span id="key-silver" class="text-2xl filter grayscale opacity-30 transition-all duration-500" title="مفتاح حديقة الزهور القياسية (فضة)">🥈</span>
+                        <span id="key-gold" class="text-2xl filter grayscale opacity-30 transition-all duration-500" title="مفتاح شلال التعجب السماعي (ذهب)">🥇</span>
+                        <span id="key-crystal" class="text-2xl filter grayscale opacity-30 transition-all duration-500" title="مفتاح قصر شروط التفضيل (كريستال)">💎</span>
+                    </div>
+                </div>
+
+                <!-- Stats Dashboard -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <!-- Lives -->
+                    <div class="flex items-center gap-1 bg-rose-50 dark:bg-rose-950/30 px-3 py-1.5 rounded-xl border border-rose-100 dark:border-rose-900">
+                        <span class="text-rose-500">❤️</span>
+                        <span class="text-xs text-rose-700 dark:text-rose-300 font-bold ml-1">المحاولات:</span>
+                        <div id="hud-lives" class="flex gap-0.5">
+                            <span>❤️</span><span>❤️</span><span>❤️</span>
+                        </div>
+                    </div>
+
+                    <!-- Hints -->
+                    <button onclick="useHint()" id="hint-button" class="flex items-center gap-1 bg-blue-50 dark:bg-blue-950/30 px-3 py-1.5 rounded-xl border border-blue-100 dark:border-blue-900 hover:bg-blue-100 dark:hover:bg-blue-950/50 transition active:scale-95">
+                        <span class="text-blue-500 animate-pulse">💡</span>
+                        <span class="text-xs text-blue-700 dark:text-blue-300 font-bold">تلميح متبقي:</span>
+                        <span id="hud-hints" class="font-bold text-blue-800 dark:text-blue-200">3</span>
+                    </button>
+
+                    <!-- Score -->
+                    <div class="bg-emerald-50 dark:bg-emerald-950/30 px-4 py-1.5 rounded-xl border border-emerald-100 dark:border-emerald-900 flex items-center gap-2">
+                        <span class="text-emerald-500 font-bold">⭐</span>
+                        <span class="text-xs text-emerald-700 dark:text-emerald-300 font-bold">النقاط:</span>
+                        <span id="hud-score" class="font-extrabold text-emerald-800 dark:text-emerald-200 text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden shadow-inner">
+                <div id="game-progress" class="bg-gradient-to-r from-amber-400 to-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Game Space Area (Changes depending on Active Room) -->
+            <div id="room-container" class="w-full min-h-[420px] bg-white dark:bg-gray-800 shadow-2xl rounded-3xl p-6 border border-amber-100 dark:border-gray-700 flex flex-col justify-between relative overflow-hidden transition-all duration-500">
+                
+                <!-- Screen Background Elements Dynamically Styled -->
+                <div id="room-bg-decorator" class="absolute inset-0 pointer-events-none opacity-5 transition-opacity duration-1000"></div>
+
+                <!-- Room Header -->
+                <div class="z-10 flex justify-between items-start border-b border-amber-50 dark:border-gray-700 pb-3 mb-4">
+                    <div>
+                        <span id="room-badge" class="px-3 py-1 text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800 dark:bg-gray-700 dark:text-amber-400 rounded-full">الغرفة 1</span>
+                        <h3 id="room-title" class="text-xl md:text-2xl font-bold text-amber-900 dark:text-amber-200 mt-1">تحدي صيغ التعجب القياسية</h3>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs text-slate-400 dark:text-gray-400 block">تقدم الغرفة</span>
+                        <span id="room-question-counter" class="font-bold text-slate-700 dark:text-slate-300">السؤال 1 من 3</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Question / Puzzle Area -->
+                <div id="puzzle-workspace" class="z-10 flex-grow flex flex-col justify-center py-4">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+
+                <!-- Room Navigation/Footer -->
+                <div class="z-10 flex justify-between items-center mt-6 pt-4 border-t border-slate-100 dark:border-gray-700">
+                    <p id="room-feedback" class="text-sm font-semibold text-amber-700 dark:text-amber-300"></p>
+                    <button id="next-action-btn" onclick="handleNextAction()" class="px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow transition duration-200 transform active:scale-95 hidden">
+                        التالي ⬅️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room Complete / Gate Unlock Screen -->
+        <section id="screen-room-complete" class="game-screen hidden w-full max-w-2xl bg-white/95 dark:bg-gray-800/95 shadow-2xl rounded-3xl p-6 md:p-10 border border-amber-200/50 dark:border-gray-700 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-tr from-amber-50/20 to-emerald-50/20 pointer-events-none"></div>
+            
+            <div id="gate-animation-container" class="relative w-48 h-48 mx-auto mb-6 flex items-center justify-center">
+                <!-- Beautiful Rotating Magical Door / Portal -->
+                <div class="absolute inset-0 border-4 border-dashed border-amber-400 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                <div class="absolute inset-3 border-2 border-emerald-400 rounded-full animate-[spin_6s_linear_infinite_reverse]"></div>
+                <span id="collected-key-icon" class="text-7xl z-10 animate-float">🥈</span>
+            </div>
+
+            <h2 id="complete-title" class="text-2xl md:text-4xl font-bold title-font text-emerald-600 dark:text-emerald-400 mb-3">لقد فُتحت البوابة النحوية!</h2>
+            <p id="complete-desc" class="text-base md:text-lg text-slate-600 dark:text-gray-300 mb-6 leading-relaxed">
+                رائع! لقد تمكنت من حل الغرفة النحوية بنجاح وحصلت على المفتاح السحري المناسب. أنت على بعد خطوة أقرب للعودة لجامعتك.
+            </p>
+
+            <div class="bg-amber-50 dark:bg-gray-900/60 p-4 rounded-2xl mb-8 border border-amber-100 dark:border-gray-700 inline-block">
+                <span class="text-sm text-slate-500 dark:text-slate-400 block">مجموع نقاطك الحالي</span>
+                <span id="complete-score-display" class="text-3xl font-extrabold text-amber-700 dark:text-amber-300">0</span>
+            </div>
+
+            <div>
+                <button id="btn-next-room" onclick="proceedToNextRoom()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-lg rounded-xl shadow-lg transition duration-200 transform hover:-translate-y-0.5">
+                    ولوج الغرفة التالية 🚪
+                </button>
+            </div>
+        </section>
+
+        <!-- Room Fail / Restart Screen -->
+        <section id="screen-room-fail" class="game-screen hidden w-full max-w-2xl bg-white/95 dark:bg-gray-800/95 shadow-2xl rounded-3xl p-6 md:p-10 border border-red-200 dark:border-red-900/30 text-center relative overflow-hidden">
+            <span class="text-7xl block mb-4 animate-bounce">🗝️❌</span>
+            <h2 class="text-2xl md:text-3xl font-bold title-font text-red-600 dark:text-red-400 mb-3">لم تتمكن من فتح البوابة السحرية!</h2>
+            <p id="fail-reason-desc" class="text-base md:text-lg text-slate-600 dark:text-gray-300 mb-6 leading-relaxed">
+                لم تحصل على الحد الأدنى المطلوب من الدرجات لفك شفرة الغرفة السحرية (يتطلب ٢٠ درجة على الأقل)، أو فقدت كل محاولاتك النحوية. لا تقلق، التعلم يمر بالخطأ دائماً!
+            </p>
+
+            <div class="bg-red-50 dark:bg-red-950/20 p-4 rounded-2xl mb-8 border border-red-100 dark:border-red-900 inline-block">
+                <span class="text-sm text-red-500 dark:text-red-400 block">نقاطك في هذه الغرفة</span>
+                <span id="fail-room-score" class="text-2xl font-extrabold text-red-700 dark:text-red-300">0 / 30</span>
+            </div>
+
+            <div>
+                <button id="btn-retry-room" onclick="restartCurrentRoom()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-lg rounded-xl shadow-lg transition duration-200 transform hover:-translate-y-0.5">
+                    إعادة المحاولة في الغرفة الحالية 🔄
+                </button>
+            </div>
+        </section>
+
+        <!-- Final Victory / Escape Screen -->
+        <section id="screen-victory" class="game-screen hidden w-full max-w-3xl bg-white/95 dark:bg-gray-800/95 shadow-2xl rounded-3xl p-6 md:p-10 border border-amber-200/50 dark:border-gray-700 text-center relative overflow-hidden">
+            <!-- Full celebratory glow and effects -->
+            <div class="absolute inset-0 bg-gradient-to-b from-amber-100/30 via-transparent to-emerald-100/30 pointer-events-none"></div>
+            
+            <span class="text-8xl block mb-4 animate-float">🎉👑🏰</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold title-font text-emerald-600 dark:text-emerald-400 mb-4">أحسنت! لقد نجحت في الهروب!</h2>
+            <p class="text-base md:text-xl text-slate-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                تهانينا الحارة! لقد أثبتَّ جدارتك النحوية الفائقة وفككت طلاسم الغرف الثلاث بنجاح تام. انفتحت بوابات القصر السحري لتغمرك بالضوء الذهبي وتعيدك بسلام وثقة إلى مدرجات الجامعة.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+                <div class="bg-emerald-50 dark:bg-emerald-950/20 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-900">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 block">النقاط الكلية النهائية</span>
+                    <span id="final-score" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">90</span>
+                </div>
+                <div class="bg-amber-50 dark:bg-amber-950/20 p-4 rounded-2xl border border-amber-100 dark:border-amber-900">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 block">المفاتيح السحرية التي جمعتها</span>
+                    <span class="text-2xl font-bold">🥈 🥇 💎</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="confirmReset()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-lg rounded-xl shadow-lg transition duration-200 transform hover:-translate-y-0.5">
+                    العب مجدداً 🔄
+                </button>
+                <button onclick="showScreen('screen-welcome')" class="w-full sm:w-auto px-8 py-4 bg-amber-100 hover:bg-amber-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-amber-900 dark:text-amber-200 font-bold text-lg rounded-xl transition duration-200 transform hover:-translate-y-0.5">
+                    الشاشة الرئيسية 🏠
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Modal for Confirmation / Messages -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl p-6 max-w-md w-full shadow-2xl border border-amber-200/50 dark:border-gray-700 text-center transform scale-95 transition-transform duration-300">
+            <span id="modal-icon" class="text-5xl block mb-3">⚠️</span>
+            <h3 id="modal-title" class="text-xl font-bold title-font text-slate-900 dark:text-white mb-2">تأكيد عملية الإعادة</h3>
+            <p id="modal-desc" class="text-slate-600 dark:text-gray-300 mb-6">هل أنت متأكد من رغبتك في إعادة ضبط اللعبة بالكامل وفقدان تقدمك؟</p>
+            <div id="modal-actions" class="flex gap-3 justify-center">
+                <!-- Action Buttons will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Credit -->
+    <footer class="w-full py-4 text-center text-xs text-slate-400 dark:text-gray-500 border-t border-amber-100/50 dark:border-gray-800">
+        الهروب من عالم التعجب والتفضيل - تطبيق تعليمي تفاعلي لطلاب اللغة العربية © ٢٠٢٦
+    </footer>
+
+    <!-- Web Audio API Custom Sounds Synthesizer & Game Logic -->
+    <script>
+        // --- SOUND EFFECTS (Web Audio API) ---
+        class EducationalAudio {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playTone(freq, type, duration, vol = 0.1) {
+                if (this.muted) return;
+                this.init();
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                const osc = this.ctx.createOscillator();
+                const gainNode = this.ctx.createGain();
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                
+                gainNode.gain.setValueAtTime(vol, this.ctx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+                
+                osc.connect(gainNode);
+                gainNode.connect(this.ctx.destination);
+                
+                osc.start();
+                osc.stop(this.ctx.currentTime + duration);
+            }
+
+            click() {
+                this.playTone(800, 'sine', 0.1, 0.15);
+            }
+
+            correct() {
+                // Rising arpeggio
+                const now = this.ctx ? this.ctx.currentTime : 0;
+                this.playTone(523.25, 'triangle', 0.2, 0.15); // C5
+                setTimeout(() => this.playTone(659.25, 'triangle', 0.2, 0.15), 100); // E5
+                setTimeout(() => this.playTone(783.99, 'triangle', 0.3, 0.15), 200); // G5
+            }
+
+            wrong() {
+                // Buzz tone
+                this.playTone(180, 'sawtooth', 0.4, 0.2);
+            }
+
+            keyCollect() {
+                // Sparkling arpeggio
+                const delay = 80;
+                const notes = [587.33, 659.25, 783.99, 880, 1046.5];
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => this.playTone(freq, 'sine', 0.3, 0.1), idx * delay);
+                });
+            }
+
+            victory() {
+                // Sweet triumphant melody
+                const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+                const timing = [0, 150, 300, 450, 600, 750];
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => this.playTone(freq, 'triangle', 0.4, 0.15), timing[idx]);
+                });
+            }
+        }
+
+        const sfx = new EducationalAudio();
+
+        function toggleAudio() {
+            sfx.muted = !sfx.muted;
+            const audioIcon = document.getElementById('audio-icon');
+            if (sfx.muted) {
+                audioIcon.textContent = '🔇';
+            } else {
+                audioIcon.textContent = '🔊';
+                sfx.click();
+            }
+        }
+
+        // --- THEME / DARK MODE MANAGER ---
+        function initTheme() {
+            const savedTheme = localStorage.getItem('escape-theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').textContent = '☀️';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').textContent = '🌙';
+            }
+        }
+
+        function toggleDarkMode() {
+            sfx.click();
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('escape-theme', isDark ? 'dark' : 'dark-disabled');
+            document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // --- CUSTOM POPUP MODAL ---
+        function showModal(title, desc, icon, actions) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-icon').textContent = icon;
+            
+            const actionsContainer = document.getElementById('modal-actions');
+            actionsContainer.innerHTML = '';
+            
+            actions.forEach(act => {
+                const btn = document.createElement('button');
+                btn.className = `px-5 py-2.5 rounded-xl font-bold text-sm transition active:scale-95 ${act.class}`;
+                btn.textContent = act.text;
+                btn.onclick = () => {
+                    sfx.click();
+                    modal.classList.add('hidden');
+                    if (act.callback) act.callback();
+                };
+                actionsContainer.appendChild(btn);
+            });
+            
+            modal.classList.remove('hidden');
+        }
+
+        function confirmReset() {
+            showModal(
+                'إعادة ضبط اللعبة',
+                'هل أنت متأكد من رغبتك في إعادة اللعبة بالكامل وفقدان جميع النقاط والتقدم المحرز؟',
+                '🔄',
+                [
+                    { text: 'نعم، أعد الضبط', class: 'bg-red-600 hover:bg-red-700 text-white', callback: resetGameData },
+                    { text: 'إلغاء', class: 'bg-slate-200 hover:bg-slate-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-slate-800 dark:text-gray-200' }
+                ]
+            );
+        }
+
+        // --- GAME DATABASE & STATE ---
+        const roomsConfig = {
+            1: {
+                name: "حديقة الزهور المعلقة",
+                topic: "صيغ التعجب القياسية",
+                badge: "الغرفة ١ - سهل",
+                rewardKey: "key-silver",
+                rewardKeyChar: "🥈",
+                bgGradient: "linear-gradient(135deg, #FDF2F8 0%, #F5F3FF 100%)",
+                darkBgGradient: "linear-gradient(135deg, #1E1B4B 0%, #311042 100%)",
+                type: "mcq"
+            },
+            2: {
+                name: "شلالات التعجب السماعي",
+                topic: "أنواع التعجب (سماعي ضد قياسي)",
+                badge: "الغرفة ٢ - متوسط",
+                rewardKey: "key-gold",
+                rewardKeyChar: "🥇",
+                bgGradient: "linear-gradient(135deg, #ECFDF5 0%, #EEF2F6 100%)",
+                darkBgGradient: "linear-gradient(135deg, #064E3B 0%, #0F172A 100%)",
+                type: "dragdrop"
+            },
+            3: {
+                name: "قصر التفضيل النحوي",
+                topic: "شروط صياغة اسم التفضيل مباشرة",
+                badge: "الغرفة ٣ - متقدم",
+                rewardKey: "key-crystal",
+                rewardKeyChar: "💎",
+                bgGradient: "linear-gradient(135deg, #FFFBEB 0%, #FAF5FF 100%)",
+                darkBgGradient: "linear-gradient(135deg, #451A03 0%, #1E1B4B 100%)",
+                type: "dragdrop"
+            }
+        };
+
+        const questionsData = {
+            1: [
+                {
+                    id: "q1_1",
+                    question: "ما هي الصيغة القياسية للتعجب في الآية الكريمة: {أَسْمِعْ بِهِمْ وَأَبْصِرْ}؟",
+                    options: [
+                        { text: "ما أفعله!", isCorrect: false },
+                        { text: "أَفْعِلْ بهِ!", isCorrect: true },
+                        { text: "تعجب سماعي", isCorrect: false }
+                    ],
+                    hint: "انظر إلى الحرف 'بـ' الملتصق بالضمير."
+                },
+                {
+                    id: "q1_2",
+                    question: "أي من الجمل الآتية صيغت بصيغة (ما أفعَلَ!) القياسية بشكل صحيح؟",
+                    options: [
+                        { text: "ما أجملُ السماءَ!", isCorrect: false },
+                        { text: "ما أجملَ السماءِ!", isCorrect: false },
+                        { text: "ما أجملَ السماءَ!", isCorrect: true }
+                    ],
+                    hint: "صيغة (ما أفعَلَ) تتطلب نصب الفعل بفتحة ونصب المتعجب منه كـ مفعول به."
+                },
+                {
+                    id: "q1_3",
+                    question: "في صيغة التعجب القياسية (أكرمْ بطلائعِ النصر!)، ما المحل الإعرابي للمجرور بالباء الزائدة (طلائعِ)؟",
+                    options: [
+                        { text: "فاعل مرفوع محلاً مجرور لفظاً", isCorrect: true },
+                        { text: "مفعول به منصوب محلاً مجرور لفظاً", isCorrect: false },
+                        { text: "مضاف إليه مجرور وعلامة جره الكسرة", isCorrect: false }
+                    ],
+                    hint: "الباء حرف جر زائد في صيغة (أَفْعِلْ بـ)، والاسم بعدها يعود على مُحدث الفعل."
+                }
+            ],
+            2: [
+                {
+                    id: "q2_1",
+                    instruction: "صنّف أساليب التعجب التالية إلى قياسية (تتبع وزني ما أفعله أو أفعل به) أو سماعية (نقلت عن العرب بلا وزن):",
+                    items: [
+                        { text: "سُبْحَانَ اللهِ كَيْفَ يَحْدُثُ هَذَا!", category: "سماعي" },
+                        { text: "مَا أَعْظَمَ وَفَاءَ الأَصْدِقَاءِ!", category: "قياسي" },
+                        { text: "للهِ دَرُّهُ شَاعِراً فصيحاً!", category: "سماعي" },
+                        { text: "أَقْبِحْ بِالظُّلْمِ فِي كُلِّ مَكَانٍ!", category: "قياسي" },
+                        { text: "يَا لَكَ مِنْ بَطَلٍ جَسُورٍ!", category: "سماعي" },
+                        { text: "مَا أَنْقَى مِيَاهَ الشَّلَّالِ!", category: "قياسي" }
+                    ],
+                    hint: "التعجب القياسي ينحصر في صيغتين معروفتين: (ما أفعل) و (أفعل بـ)، وباقي الأساليب الدالة على الدهشة سماعية."
+                }
+            ],
+            3: [
+                {
+                    id: "q3_1",
+                    instruction: "صنّف الأفعال التالية حسب قابليتها لصياغة اسم التفضيل منها مباشرة (مستوفية للشروط الثمانية كالشرط الثلاثي، والتام، والقابل للتفاوت وغيرها):",
+                    items: [
+                        { text: "حَسُنَ (فعل ثلاثي تام متصرف)", category: "يصاغ مباشرة" },
+                        { text: "مَاتَ (غير قابل للتفاوت والزيادة)", category: "لا يصاغ مباشرة" },
+                        { text: "كَانَ (فعل ناقص)", category: "لا يصاغ مباشرة" },
+                        { text: "كَبُرَ (مستوفٍ للشروط)", category: "يصاغ مباشرة" },
+                        { text: "عَسَى (فعل جامد غير متصرف)", category: "لا يصاغ مباشرة" },
+                        { text: "خَضِرَ (الوصف منه على أفعل فعلاء)", category: "لا يصاغ مباشرة" }
+                    ],
+                    hint: "الشروط الأساسية تمنع الصياغة المباشرة من الأفعال الناقصة (كان)، والجامدة (ليس، عسى)، وغير القابلة للتفاضل (مات، فني)، والألوان (خضر)."
+                }
+            ]
+        };
+
+        // --- GAME ENGINE STATE ---
+        let gameState = {
+            currentRoom: 1,
+            currentQuestionIdx: 0,
+            score: 0,
+            lives: 3,
+            hints: 3,
+            roomScore: 0, // Score accumulated in the current room
+            collectedKeys: {
+                "key-silver": false,
+                "key-gold": false,
+                "key-crystal": false
+            }
+        };
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            initTheme();
+            loadProgress();
+            showScreen('screen-welcome');
+        };
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.add('hidden'));
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- LOCAL STORAGE PROGRESS SAVING ---
+        function saveProgress() {
+            localStorage.setItem('escape_game_state', JSON.stringify(gameState));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('escape_game_state');
+            if (saved) {
+                try {
+                    gameState = JSON.parse(saved);
+                    updateHUD();
+                } catch(e) {
+                    console.error("Error loading progress: ", e);
+                }
+            }
+        }
+
+        function resetGameData() {
+            localStorage.removeItem('escape_game_state');
+            gameState = {
+                currentRoom: 1,
+                currentQuestionIdx: 0,
+                score: 0,
+                lives: 3,
+                hints: 3,
+                roomScore: 0,
+                collectedKeys: {
+                    "key-silver": false,
+                    "key-gold": false,
+                    "key-crystal": false
+                }
+            };
+            updateHUD();
+            showScreen('screen-welcome');
+        }
+
+        // --- UPDATE HUD & VIEW STATS ---
+        function updateHUD() {
+            // Update Score
+            document.getElementById('hud-score').textContent = gameState.score;
+            
+            // Update Lives
+            const livesContainer = document.getElementById('hud-lives');
+            livesContainer.innerHTML = '';
+            for(let i = 0; i < 3; i++) {
+                const heart = document.createElement('span');
+                heart.textContent = i < gameState.lives ? '❤️' : '🖤';
+                livesContainer.appendChild(heart);
+            }
+            
+            // Update Hints
+            document.getElementById('hud-hints').textContent = gameState.hints;
+            if (gameState.hints <= 0) {
+                document.getElementById('hint-button').classList.add('opacity-50', 'pointer-events-none');
+            } else {
+                document.getElementById('hint-button').classList.remove('opacity-50', 'pointer-events-none');
+            }
+
+            // Update Keys Indicators (gray filters)
+            const silver = document.getElementById('key-silver');
+            const gold = document.getElementById('key-gold');
+            const crystal = document.getElementById('key-crystal');
+            
+            if (gameState.collectedKeys["key-silver"]) {
+                silver.classList.remove('grayscale', 'opacity-30');
+                silver.classList.add('animate-float');
+            } else {
+                silver.classList.add('grayscale', 'opacity-30');
+                silver.classList.remove('animate-float');
+            }
+
+            if (gameState.collectedKeys["key-gold"]) {
+                gold.classList.remove('grayscale', 'opacity-30');
+                gold.classList.add('animate-float');
+            } else {
+                gold.classList.add('grayscale', 'opacity-30');
+                gold.classList.remove('animate-float');
+            }
+
+            if (gameState.collectedKeys["key-crystal"]) {
+                crystal.classList.remove('grayscale', 'opacity-30');
+                crystal.classList.add('animate-float');
+            } else {
+                crystal.classList.add('grayscale', 'opacity-30');
+                crystal.classList.remove('animate-float');
+            }
+
+            // Progress Bar calculation
+            const totalPhases = 3 * 3; // 3 rooms * 3 units of activity equivalents
+            const completedWeight = ((gameState.currentRoom - 1) * 3) + gameState.currentQuestionIdx;
+            const progressPct = Math.min(100, Math.round((completedWeight / totalPhases) * 100));
+            document.getElementById('game-progress').style.width = `${progressPct}%`;
+        }
+
+        // --- GAMEPLAY FLOW ---
+        function startGame() {
+            sfx.click();
+            // Show the introductory story screen
+            showScreen('screen-story');
+        }
+
+        function startRoom(roomNum) {
+            sfx.click();
+            gameState.currentRoom = roomNum;
+            gameState.currentQuestionIdx = 0;
+            gameState.roomScore = 0;
+            
+            const roomConfig = roomsConfig[roomNum];
+            document.getElementById('hud-room-display').textContent = roomConfig.name;
+            document.getElementById('room-title').textContent = roomConfig.topic;
+            document.getElementById('room-badge').textContent = roomConfig.badge;
+            
+            // Dynamic Room background gradient
+            const container = document.getElementById('room-container');
+            const isDarkMode = document.documentElement.classList.contains('dark');
+            container.style.background = isDarkMode ? roomConfig.darkBgGradient : roomConfig.bgGradient;
+
+            showScreen('screen-game');
+            updateHUD();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const roomNum = gameState.currentRoom;
+            const roomType = roomsConfig[roomNum].type;
+            const questions = questionsData[roomNum];
+            
+            // Set dynamic question count text
+            const qCounter = document.getElementById('room-question-counter');
+            
+            const workspace = document.getElementById('puzzle-workspace');
+            workspace.innerHTML = '';
+            
+            document.getElementById('room-feedback').textContent = '';
+            document.getElementById('next-action-btn').classList.add('hidden');
+
+            if (roomType === 'mcq') {
+                qCounter.textContent = `السؤال ${gameState.currentQuestionIdx + 1} من 3`;
+                const q = questions[gameState.currentQuestionIdx];
+                
+                // Render Multiple Choice Question
+                workspace.innerHTML = `
+                    <div class="mb-6">
+                        <p class="text-lg md:text-xl font-bold text-slate-800 dark:text-gray-100 leading-relaxed">${q.question}</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4" id="mcq-options">
+                        ${q.options.map((opt, i) => `
+                            <button onclick="checkMCQAnswer(${i})" class="w-full text-right p-4 rounded-2xl bg-white dark:bg-gray-700 border-2 border-amber-100 dark:border-gray-600 hover:border-amber-400 dark:hover:border-amber-500 transition-all shadow-sm hover:shadow-md transform hover:-translate-y-0.5 active:translate-y-0 text-slate-800 dark:text-gray-100 font-semibold flex items-center justify-between">
+                                <span>${opt.text}</span>
+                                <span class="text-amber-300 dark:text-amber-600">✨</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (roomType === 'dragdrop') {
+                // Drag and Drop (Sort-based structure)
+                // For room 2: categorise into 'سماعي' / 'قياسي'
+                // For room 3: categorise into 'يصاغ مباشرة' / 'لا يصاغ مباشرة'
+                
+                // Load all items config
+                const q = questions[0]; // One big challenge with 3 questions equivalent (3 pairs of items)
+                qCounter.textContent = `التحدي النحوي الكامل للغرفة`;
+
+                // Split into subsets based on user current index to maintain 3 phases
+                const itemsPerPhase = 2; // Each sub-phase has 2 items to drop (total 6 items = 3 phases)
+                const startIdx = gameState.currentQuestionIdx * itemsPerPhase;
+                const activeItems = q.items.slice(startIdx, startIdx + itemsPerPhase);
+
+                if (activeItems.length === 0) {
+                    // Safety check
+                    handleRoomCompletion();
+                    return;
+                }
+
+                const categories = roomNum === 2 ? ["سماعي", "قياسي"] : ["يصاغ مباشرة", "لا يصاغ مباشرة"];
+
+                workspace.innerHTML = `
+                    <div class="mb-4">
+                        <p class="text-base md:text-lg font-bold text-slate-700 dark:text-gray-200 leading-relaxed">${q.instruction}</p>
+                        <p class="text-xs text-amber-600 dark:text-amber-400 font-semibold mt-1">قم بسحب البطاقات النحوية وإلقائها في الحقل الصحيح أدناه:</p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4 mb-6" id="draggable-container">
+                        ${activeItems.map((item, idx) => `
+                            <div id="drag-${idx}" draggable="true" ondragstart="drag(event)" class="draggable bg-amber-50 dark:bg-gray-700 p-4 rounded-xl border border-amber-300/60 dark:border-gray-600 shadow-md text-sm md:text-base font-bold text-slate-800 dark:text-gray-100 flex items-center gap-2 select-none">
+                                <span>📋</span>
+                                <span>${item.text}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        ${categories.map(cat => `
+                            <div id="zone-${cat}" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="drop(event, '${cat}')" class="drop-zone border-2 border-dashed border-amber-200 dark:border-gray-600 rounded-2xl p-4 bg-slate-50/50 dark:bg-gray-800/50 min-h-[140px] flex flex-col items-center justify-start text-center relative">
+                                <span class="text-xs font-bold text-slate-400 dark:text-gray-500 uppercase tracking-wider mb-2">حقل التصنيف</span>
+                                <h4 class="text-lg font-bold text-amber-800 dark:text-amber-400 mb-3">${cat}</h4>
+                                <div class="w-full flex flex-col gap-2 drop-items-container"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Touch support alternatives for mobile devices -->
+                    <div class="sm:hidden mt-6 bg-amber-50/40 dark:bg-gray-900/30 p-3 rounded-xl border border-amber-100 dark:border-gray-800">
+                        <p class="text-xs text-slate-500 text-center mb-2">طريقة بديلة للمس والجوال:</p>
+                        <div class="flex flex-col gap-3">
+                            ${activeItems.map((item, idx) => `
+                                <div class="flex items-center justify-between bg-white dark:bg-gray-700 p-2.5 rounded-lg border border-slate-200 dark:border-gray-600">
+                                    <span class="text-xs font-bold text-slate-700 dark:text-gray-200">${item.text}</span>
+                                    <div class="flex gap-1">
+                                        ${categories.map(cat => `
+                                            <button onclick="mobileClassify(${idx}, '${item.text.replace(/'/g, "\\'")}', '${item.category}', '${cat}')" class="px-2.5 py-1 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-amber-100 rounded">
+                                                ${cat}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                // Set local variable to track items expected to sort in this step
+                workspace.dataset.remainingToDrop = activeItems.length;
+                workspace.dataset.currentItems = JSON.stringify(activeItems);
+                workspace.dataset.gradedCount = "0";
+            }
+        }
+
+        // --- MCQ LOGIC ---
+        function checkMCQAnswer(optionIdx) {
+            const roomNum = gameState.currentRoom;
+            const q = questionsData[roomNum][gameState.currentQuestionIdx];
+            const isCorrect = q.options[optionIdx].isCorrect;
+            
+            const optionsContainer = document.getElementById('mcq-options');
+            const buttons = optionsContainer.getElementsByTagName('button');
+            
+            // Disable further clicks
+            for (let btn of buttons) {
+                btn.disabled = true;
+            }
+
+            const feedback = document.getElementById('room-feedback');
+            const nextBtn = document.getElementById('next-action-btn');
+
+            if (isCorrect) {
+                sfx.correct();
+                createConfetti();
+                buttons[optionIdx].classList.remove('border-amber-100');
+                buttons[optionIdx].classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/20');
+                feedback.textContent = "إجابة صحيحة ومتميزة! أحسنت صنعاً.";
+                feedback.className = "text-sm font-bold text-emerald-600 dark:text-emerald-400";
+                
+                gameState.score += 10;
+                gameState.roomScore += 10;
+            } else {
+                sfx.wrong();
+                buttons[optionIdx].classList.remove('border-amber-100');
+                buttons[optionIdx].classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/20');
+                
+                // Show correct answer in green
+                q.options.forEach((opt, idx) => {
+                    if (opt.isCorrect) {
+                        buttons[idx].classList.remove('border-amber-100');
+                        buttons[idx].classList.add('border-emerald-500');
+                    }
+                });
+
+                feedback.textContent = "إجابة غير صحيحة، حاول التركيز أكثر في الأسئلة القادمة.";
+                feedback.className = "text-sm font-bold text-rose-600 dark:text-rose-400";
+                
+                gameState.score = Math.max(0, gameState.score - 5);
+                gameState.roomScore = Math.max(-15, gameState.roomScore - 5);
+                gameState.lives--;
+            }
+
+            updateHUD();
+            saveProgress();
+            
+            nextBtn.classList.remove('hidden');
+        }
+
+        // --- DRAG AND DROP ENGINE ---
+        function allowDrop(ev) {
+            ev.preventDefault();
+            const zone = ev.currentTarget;
+            if (!zone.classList.contains('drag-over')) {
+                zone.classList.add('drag-over');
+            }
+        }
+
+        function dragLeave(ev) {
+            ev.currentTarget.classList.remove('drag-over');
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            // Find parent to extract text
+            const textElement = ev.target.querySelector('span:last-child');
+            ev.dataTransfer.setData("itemText", textElement ? textElement.textContent : "");
+        }
+
+        function drop(ev, category) {
+            ev.preventDefault();
+            const zone = ev.currentTarget;
+            zone.classList.remove('drag-over');
+
+            const id = ev.dataTransfer.getData("text");
+            const draggedEl = document.getElementById(id);
+            if (!draggedEl) return;
+
+            // Extract core properties from dataset
+            const workspace = document.getElementById('puzzle-workspace');
+            const activeItems = JSON.parse(workspace.dataset.currentItems);
+            
+            // Find item in local activeItems list
+            const indexInActive = parseInt(id.replace('drag-', ''));
+            const matchedItem = activeItems[indexInActive];
+
+            if (!matchedItem) return;
+
+            // Remove original from screen
+            draggedEl.remove();
+
+            // Append visually inside the dropzone container
+            const container = zone.querySelector('.drop-items-container');
+            const visualRep = document.createElement('div');
+            visualRep.className = "w-full p-2.5 rounded-lg text-xs font-bold bg-white dark:bg-gray-700 shadow-sm border flex justify-between items-center";
+            visualRep.innerHTML = `<span>${matchedItem.text}</span>`;
+
+            // Evaluate answer
+            const isCorrect = matchedItem.category === category;
+            if (isCorrect) {
+                visualRep.classList.add('border-emerald-500', 'text-emerald-700', 'dark:text-emerald-400');
+                visualRep.innerHTML += `<span>✅</span>`;
+                gameState.score += 10;
+                gameState.roomScore += 10;
+            } else {
+                visualRep.classList.add('border-rose-500', 'text-rose-700', 'dark:text-rose-400');
+                visualRep.innerHTML += `<span>❌ (${matchedItem.category})</span>`;
+                gameState.score = Math.max(0, gameState.score - 5);
+                gameState.roomScore = Math.max(-15, gameState.roomScore - 5);
+                gameState.lives--;
+            }
+
+            container.appendChild(visualRep);
+            updateHUD();
+            saveProgress();
+
+            // Track completed items in this question sub-phase
+            let graded = parseInt(workspace.dataset.gradedCount) + 1;
+            workspace.dataset.gradedCount = graded.toString();
+
+            if (graded >= parseInt(workspace.dataset.remainingToDrop)) {
+                triggerPostDragValidation();
+            }
+        }
+
+        // --- MOBILE TOUCH FALLBACK HANDLER ---
+        function mobileClassify(itemIdx, text, correctCategory, selectedCategory) {
+            sfx.click();
+            const workspace = document.getElementById('puzzle-workspace');
+            const targetZoneId = `zone-${selectedCategory}`;
+            const zone = document.getElementById(targetZoneId);
+            if (!zone) return;
+
+            // Hide or disable the mobile card row
+            const optionButtons = document.querySelectorAll(`button[onclick*="${text.replace(/'/g, "\\'")}"]`);
+            optionButtons.forEach(btn => btn.disabled = true);
+            
+            const container = zone.querySelector('.drop-items-container');
+            const visualRep = document.createElement('div');
+            visualRep.className = "w-full p-2.5 rounded-lg text-xs font-bold bg-white dark:bg-gray-700 shadow-sm border flex justify-between items-center";
+            visualRep.innerHTML = `<span>${text}</span>`;
+
+            const isCorrect = correctCategory === selectedCategory;
+            if (isCorrect) {
+                sfx.correct();
+                visualRep.classList.add('border-emerald-500', 'text-emerald-700', 'dark:text-emerald-400');
+                visualRep.innerHTML += `<span>✅</span>`;
+                gameState.score += 10;
+                gameState.roomScore += 10;
+            } else {
+                sfx.wrong();
+                visualRep.classList.add('border-rose-500', 'text-rose-700', 'dark:text-rose-400');
+                visualRep.innerHTML += `<span>❌ (${correctCategory})</span>`;
+                gameState.score = Math.max(0, gameState.score - 5);
+                gameState.roomScore = Math.max(-15, gameState.roomScore - 5);
+                gameState.lives--;
+            }
+
+            container.appendChild(visualRep);
+            updateHUD();
+            saveProgress();
+
+            // Track completed
+            let graded = parseInt(workspace.dataset.gradedCount) + 1;
+            workspace.dataset.gradedCount = graded.toString();
+
+            // Hide the element in list container to prevent double clicking
+            const draggableContainer = document.getElementById('draggable-container');
+            if (draggableContainer) {
+                const child = document.getElementById(`drag-${itemIdx}`);
+                if (child) child.remove();
+            }
+
+            if (graded >= parseInt(workspace.dataset.remainingToDrop)) {
+                triggerPostDragValidation();
+            }
+        }
+
+        function triggerPostDragValidation() {
+            const feedback = document.getElementById('room-feedback');
+            const nextBtn = document.getElementById('next-action-btn');
+
+            if (gameState.lives <= 0) {
+                sfx.wrong();
+                feedback.textContent = "لقد نفدت محاولاتك! أعد الغرفة لترميم طاقتك.";
+                feedback.className = "text-sm font-bold text-rose-600 dark:text-rose-400";
+            } else {
+                sfx.correct();
+                feedback.textContent = "أنهيت التصنيف الحالي بنجاح. استمر في فك الطلاسم!";
+                feedback.className = "text-sm font-bold text-emerald-600 dark:text-emerald-400";
+            }
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        // --- QUESTION NAVIGATION & TIMEOUTS ---
+        function handleNextAction() {
+            sfx.click();
+            
+            if (gameState.lives <= 0) {
+                // Instantly fail the room if hearts are depleted
+                handleRoomFailure("depleted_lives");
+                return;
+            }
+
+            // Move to next question index
+            gameState.currentQuestionIdx++;
+
+            const roomNum = gameState.currentRoom;
+            const roomType = roomsConfig[roomNum].type;
+            const questions = questionsData[roomNum];
+
+            let hasMore = false;
+            if (roomType === 'mcq') {
+                hasMore = gameState.currentQuestionIdx < questions.length;
+            } else if (roomType === 'dragdrop') {
+                // Drag drop items split into chunks. Total items in room config / itemsPerPhase
+                const itemsPerPhase = 2;
+                const totalPhases = Math.ceil(questions[0].items.length / itemsPerPhase);
+                hasMore = gameState.currentQuestionIdx < totalPhases;
+            }
+
+            if (hasMore) {
+                loadQuestion();
+            } else {
+                // End of questions in this room -> Evaluate score
+                handleRoomCompletion();
+            }
+        }
+
+        function handleRoomCompletion() {
+            if (gameState.roomScore >= 20) {
+                // Success! Room completed successfully
+                const roomConfig = roomsConfig[gameState.currentRoom];
+                gameState.collectedKeys[roomConfig.rewardKey] = true;
+                
+                saveProgress();
+                updateHUD();
+                
+                // Play specific key collection audio pattern
+                sfx.keyCollect();
+                
+                // Setup Complete Screen UI
+                document.getElementById('collected-key-icon').textContent = roomConfig.rewardKeyChar;
+                document.getElementById('complete-title').textContent = `فُتحت البوابة النحوية لـ ${roomConfig.name}!`;
+                document.getElementById('complete-desc').textContent = `تهانينا البالغة! استطعت تجاوز التحديات وحصلت على المفتاح ${roomConfig.rewardKeyChar} بنجاح باهر.`;
+                document.getElementById('complete-score-display').textContent = `${gameState.roomScore} / 30`;
+
+                showScreen('screen-room-complete');
+            } else {
+                // Fail - Score below threshold
+                handleRoomFailure("low_score");
+            }
+        }
+
+        function handleRoomFailure(reason) {
+            sfx.wrong();
+            const scoreDisplay = document.getElementById('fail-room-score');
+            const desc = document.getElementById('fail-reason-desc');
+
+            scoreDisplay.textContent = `${gameState.roomScore} / 30`;
+            if (reason === "depleted_lives") {
+                desc.textContent = "لقد خسرت جميع محاولاتك (قلوبك النحوية) بسبب الإجابات الخاطئة المتتالية. تحتاج لإعادة الغرفة لترميم طاقتك وحل الأسئلة من جديد.";
+            } else {
+                desc.textContent = "لقد أجبت على الأسئلة ولكن لم تحصل على الحد الأدنى المطلوب لفتح البوابة السحرية وهو (٢٠ درجة). حاول مجدداً لتحقيق درجات أفضل!";
+            }
+
+            showScreen('screen-room-fail');
+        }
+
+        function restartCurrentRoom() {
+            // Replenish lives and restart current room from index 0
+            gameState.lives = 3;
+            gameState.currentQuestionIdx = 0;
+            gameState.roomScore = 0;
+            saveProgress();
+            startRoom(gameState.currentRoom);
+        }
+
+        function proceedToNextRoom() {
+            const current = gameState.currentRoom;
+            if (current === 1) {
+                startRoom(2);
+            } else if (current === 2) {
+                startRoom(3);
+            } else if (current === 3) {
+                // Escape successful! Big victory
+                sfx.victory();
+                document.getElementById('final-score').textContent = gameState.score;
+                showScreen('screen-victory');
+                // Trigger confetti cascade
+                for (let i = 0; i < 4; i++) {
+                    setTimeout(createConfetti, i * 400);
+                }
+            }
+        }
+
+        // --- HINT ENGINE ---
+        function useHint() {
+            if (gameState.hints <= 0) return;
+            
+            sfx.click();
+            const roomNum = gameState.currentRoom;
+            const roomType = roomsConfig[roomNum].type;
+            const questions = questionsData[roomNum];
+            let hintText = "";
+
+            if (roomType === 'mcq') {
+                hintText = questions[gameState.currentQuestionIdx].hint;
+            } else if (roomType === 'dragdrop') {
+                hintText = questions[0].hint;
+            }
+
+            gameState.hints--;
+            updateHUD();
+            saveProgress();
+
+            showModal(
+                'تلميح سحري نحوي',
+                hintText,
+                '💡',
+                [
+                    { text: 'فهمت التلميح، شكراً!', class: 'bg-amber-600 hover:bg-amber-700 text-white' }
+                ]
+            );
+        }
+
+        // --- COSMETIC EFFECTS: CONFETTI AND SPARKLERS ---
+        function createConfetti() {
+            const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EC4899', '#8B5CF6'];
+            const container = document.body;
+            
+            for (let i = 0; i < 30; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = `${Math.random() * 100}vw`;
+                conf.style.top = `-10px`;
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                const speed = 2 + Math.random() * 3;
+                conf.style.animationDuration = `${speed}s`;
+                
+                container.appendChild(conf);
+                
+                // Clear DOM
+                setTimeout(() => conf.remove(), speed * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
